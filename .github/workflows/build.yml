@@ -15,8 +15,7 @@ on:
 
 env:
   build-version-number: 0.1.${{ github.run_number }}  
-  dotnet-version: 8.x
-
+  
 jobs:
   sca:
     runs-on: ubuntu-latest
@@ -26,8 +25,6 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
           
       - name: Restore tools
         run: dotnet tool restore
@@ -47,8 +44,6 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
           
       - name: Check Style
         run: |
@@ -64,8 +59,6 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
         
       - name: Run tests
         run: |
@@ -108,9 +101,7 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
-       
+               
       - name: Set Build version
         if: github.ref != 'refs/heads/main'
         run: |
@@ -139,8 +130,6 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
         
       - name: Run Stryker
         continue-on-error: true
@@ -168,8 +157,6 @@ jobs:
 
       - name: Setup .NET Core SDK
         uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.dotnet-version }}
 
       - name: Download package
         uses: actions/download-artifact@v8
